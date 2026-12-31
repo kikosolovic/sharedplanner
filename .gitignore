@@ -1,0 +1,7 @@
+node_modules/
+reference/
+shots/
+*backup-*.json
+!tests/sample-backup.json
+*.log
+.firebase/

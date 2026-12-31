@@ -1,0 +1,15 @@
+{"app":"life-plan-tracker","version":2,"saved":"2026-12-30","items":{
+"a1":{"kind":"area","title":"Study","hue":0,"made":1},
+"g1":{"kind":"goal","title":"Finish the bachelor","area":"Study","why":"","start":"2027-01","end":"2027-07","made":2},
+"g2":{"kind":"goal","title":"Save for the boat","area":"Money","why":"","start":"2027-01","end":"2027-12","made":3},
+"s1":{"kind":"sub","goal":"g1","title":"Thesis software","start":"2027-01","end":"2027-06","weight":2,"made":4},
+"s2":{"kind":"sub","goal":"g1","title":"Exams","start":"2027-01","end":"2027-07","weight":1,"made":5},
+"s3":{"kind":"sub","goal":"g2","title":"Savings in 2027","start":"2027-01","end":"2027-12","weight":1,"made":6},
+"t1":{"kind":"task","sub":"s1","title":"Hold position in calm water","type":"once","done":true,"due":"2027-02-28","doneOn":"2027-02-20","made":7},
+"t2":{"kind":"task","sub":"s1","title":"Hold position in wind","type":"once","done":false,"due":"2027-04-30","doneOn":"","made":8},
+"t3":{"kind":"task","sub":"s1","title":"Write the results chapter","type":"once","done":false,"due":"2027-06-10","doneOn":"","made":9},
+"t4":{"kind":"task","sub":"s2","title":"Winter exams","type":"once","done":true,"due":"2027-01-31","doneOn":"2027-01-28","made":10},
+"t5":{"kind":"task","sub":"s2","title":"Thesis defence","type":"once","done":false,"due":"2027-06-30","doneOn":"","made":11},
+"t6":{"kind":"task","sub":"s2","title":"Order the printed copy","type":"once","done":false,"due":"","doneOn":"","made":12},
+"t7":{"kind":"task","sub":"s3","title":"January to March","type":"number","target":3000,"value":3000,"unit":"€","due":"2027-03-31","doneOn":"2027-03-30","made":13},
+"t8":{"kind":"task","sub":"s3","title":"April to June","type":"number","target":3000,"value":500,"unit":"€","due":"2027-06-30","doneOn":"","made":14}}}

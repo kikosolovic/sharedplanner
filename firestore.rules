@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function mine(space) {
+      return request.auth != null
+        && request.auth.uid in ['3qYFIhx5ZNUPVru8w9dZ4TacVRy2', 'mUmT6dyeRwU0iS0Gf54gDvCk2B23']
+        && (space == 'shared' || space == request.auth.uid);
+    }
+    match /spaces/{space}/{col}/{id} {
+      allow read, delete: if mine(space) && col in ['plans', 'items', 'media', 'chunks'];
+      allow create, update: if mine(space) && col in ['plans', 'media', 'chunks'];
+    }
+    match /spaces/{space}/items/{id} {
+      allow create, update: if mine(space)
+        && request.resource.data.kind in ['area', 'goal', 'sub', 'task']
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 160;
+    }
+  }
+}

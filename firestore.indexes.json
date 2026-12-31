@@ -1,0 +1,7 @@
+{
+  "indexes": [{ "collectionGroup": "media", "queryScope": "COLLECTION", "fields": [
+    { "fieldPath": "plan", "order": "ASCENDING" }, { "fieldPath": "made", "order": "DESCENDING" }] }],
+  "fieldOverrides": [
+    { "collectionGroup": "chunks", "fieldPath": "data", "indexes": [] },
+    { "collectionGroup": "media", "fieldPath": "thumb", "indexes": [] }]
+}
