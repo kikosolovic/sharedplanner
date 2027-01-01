@@ -284,7 +284,7 @@ export async function leave() {   // the copy on this phone goes too, but never 
   if (demo) return;
   if (S.waiting || back.pending()) { const ok = await Promise.race([F.waitForPendingWrites(db).then(() => true), new Promise(r => setTimeout(r, 5000))]); if (!ok) throw new Error('Some changes aren’t sent yet. Connect to the internet first, so that they aren’t lost.'); }
   for (const s of stops.splice(0)) s(); const uid = S.uid;
-  await F.signOut(auth); await F.terminate(db); await F.clearIndexedDbPersistence(db).catch(() => {}); try { localStorage.removeItem('planner-synced-' + uid); } catch {}
+  await F.signOut(auth); await F.terminate(db); await F.clearIndexedDbPersistence(db).catch(() => {}); try { for (const k of ['synced-', 'chat-set-', 'chat-talk-']) localStorage.removeItem('planner-' + k + uid); } catch {}
   location.hash = ''; location.reload();
 }
 export function clearOld() { if (!demo && (S.offline || !navigator.onLine)) return; quiet(wipe(new Date(addDays(iso(new Date()), -30) + 'T00:00').getTime())); }

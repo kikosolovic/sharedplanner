@@ -86,6 +86,26 @@ for (const [i, [, device]] of kinds.entries()) test(device, { concurrency: 4 }, 
       await p.tap('.sub2 .nb >> text=Walls'); await p.tap('#dock .btn'); await p.fill('#q', 'Buy paint'); await p.tap('#madd .btn'); await p.tap('#madd .ico'); await p.waitForTimeout(400); await p.tap('.task2 .nb'); await p.tap('text=Mark as done'); assert.equal(await p.look('(S, R) => R.P(S.T.p)'), '50%');
       await p.tap('#b-all'); assert.equal(await p.locator('.task2').count(), 0); await p.end();
     }),
+    sub('the chat asks OpenRouter with the key and settings of this phone', async () => {
+      const p = await open(), sent = [], sse = (...l) => ({ status: 200, contentType: 'text/event-stream', headers: { 'access-control-allow-origin': '*' }, body: ': OPENROUTER PROCESSING\n\n' + l.map(d => `data: ${typeof d === 'string' ? d : JSON.stringify(d)}\n\n`).join('') });
+      const word = (content, finish_reason = null) => ({ choices: [{ delta: { content }, finish_reason }] }), replies = [
+        sse(word('## Hello\n**Bold** <img src=x onerror=alert(1)> '), word('č `a<b`\n- one https://example.com/a\n```js\nlet x = "<b>";\n```\nDone', 'stop'), { choices: [], usage: { cost: 0.0012 } }, '[DONE]'),
+        { status: 402, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"error":{"code":402,"message":"Insufficient credits"}}' }, sse(word('Half'), { error: { code: 502, message: 'Provider gone' }, choices: [] }), sse(word('Whole', 'length'), '[DONE]')];
+      await p.route('https://openrouter.ai/**', r => { const q = r.request(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }; if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+        if (q.url().endsWith('/key')) return r.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: '{"data":{"limit_remaining":4.5}}' }); sent.push({ auth: q.headers().authorization, ...q.postDataJSON() }); return r.fulfill(replies.shift()); });
+      await p.tap('#n-chat'); await p.waitForSelector('#c-key'); assert.match(await text(p, '#c-list'), /openrouter\.ai\/settings\/keys/); assert.equal(await p.locator('#c-form').isVisible(), false);
+      await p.tap('#c-key'); await p.fill('#c-k', 'sk-or-test'); await p.tap('text=Check this key'); await p.waitForSelector('text=$4.50 left on it'); await p.fill('#c-m', 'nonsense'); await p.tap('#sh-ok'); assert.match(await text(p, '#e-c-m'), /maker\/model/); await p.tap('#sheet >> text=Venice Uncensored'); await p.tap('text=Exact'); await p.tap('#sh-ok');
+      await p.fill('#c-text', 'Hi <i>there</i>'); await p.tap('#c-go'); await p.waitForSelector('#cc1'); const a = sent[0];
+      assert.deepEqual([a.auth, a.model, a.temperature, a.max_tokens, a.stream, a.provider], ['Bearer sk-or-test', 'cognitivecomputations/dolphin-mistral-24b-venice-edition', .2, 1500, true, { data_collection: 'deny', zdr: true }]); assert.equal(a.messages.length, 2); assert.doesNotMatch(a.messages[0].content, /Finish the bachelor/);
+      assert.match(await text(p, '#c-list'), /Hi <i>there<\/i>[\s\S]*Hello[\s\S]*Bold <img src=x[\s\S]*č a<b[\s\S]*• one[\s\S]*let x = "<b>";[\s\S]*Done/); assert.equal(await p.locator('#c-list img').count(), 0); assert.equal(await p.locator('#c-list li b').count(), 2); assert.match(await text(p, '#c-top'), /\$0\.0012 so far/);
+      // the plan goes along only when that is switched on; an error and a broken answer can be tried again
+      await p.tap('#c-set'); await p.tap('text=Let it read the open plan'); await p.tap('text=Only hosts that keep nothing'); await p.tap('#sh-ok'); await p.fill('#c-text', 'Next?'); await p.tap('#c-go'); await p.waitForSelector('text=enough credit'); p.errors.length = 0;   // the browser itself reports the 402
+      assert.match(sent[1].messages[0].content, /GOAL Finish the bachelor[\s\S]*\[ \] Hold position in wind: Overdue/); assert.equal(sent[1].provider, undefined); assert.equal(sent[1].messages.length, 4);
+      await p.tap('#c-again'); await p.waitForSelector('text=Provider gone'); assert.match(await text(p, '#c-list'), /Half/); await p.tap('#c-again'); await p.waitForSelector('text=longer than allowed'); assert.doesNotMatch(await text(p, '#c-list'), /Half/); assert.equal(sent[3].messages.at(-1).content, 'Next?');
+      // kept on this phone, and never in a backup
+      await p.reload(); await p.waitForSelector('#cc3'); assert.doesNotMatch(await p.look('(S, R) => R.writeBackup([...S.plans.values()], S.items.values(), S.today)'), /sk-or|Whole/);
+      await p.tap('#c-new'); await p.tap('text=Start a new chat'); await p.waitForSelector('text=Ask anything'); await p.tap('#c-set'); await p.tap('text=Remove it'); await p.tap('#sh-ok'); await p.waitForSelector('#c-key'); await p.end();
+    }),
     sub('a backup of everything comes back', async () => {
       const p = await open(), text0 = await p.look('(S, R) => R.writeBackup([...S.plans.values()], S.items.values(), S.today)');
       await p.tap('#n-more'); await p.tap('#m-rest'); await p.fill('#paste', 'nonsense'); await p.tap('text=Check this backup'); assert.match(await text(p, '#found'), /isn’t a backup/); await p.fill('#paste', text0); await p.tap('text=Check this backup'); await p.tap('#sh-ok');

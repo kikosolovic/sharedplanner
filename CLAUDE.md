@@ -29,6 +29,7 @@ The emulators need Java 21 or later. On this computer set `JAVA_HOME` to `C:\Pro
 | Code | No framework, no TypeScript, no build step. All paths relative |
 | Sync and sign-in | Firebase, free Spark plan: Firestore and Authentication. No Analytics, no Firebase Storage |
 | Photos and videos | In Firestore, shrunk on the phone first, in chunks of 900,000 bytes |
+| Chat | OpenRouter, called from the phone with each person's own key, which stays in `localStorage`. Never put a key in the code |
 | Libraries | Firebase and Mediabunny only, bundled into `vendor/` |
 | Colours | Only the six at the top of `style.css`. No gradients, shadows, cards or rounded corners |
 

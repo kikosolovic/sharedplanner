@@ -193,7 +193,7 @@ New rules:
 
 ## Screens
 
-The bottom bar stays: Timeline, Map, an orange plus, Tasks, More. The open plan's name stands at the top of Timeline and Map, and a tap on it opens Plans.
+The bottom bar stays: Timeline, Map, an orange plus, Tasks, Chat, More. The open plan's name stands at the top of Timeline and Map, and a tap on it opens Plans.
 
 **Plans** (new)
 - Every plan with its percentage, its next open task and `Shared` or `Only me`. A tap opens it.
@@ -213,6 +213,11 @@ The bottom bar stays: Timeline, Map, an orange plus, Tasks, More. The open plan'
 **Goal, sub-goal and task**
 - Notes, photos and videos, and for tasks who does it: person 1, person 2 or both. Links in notes can be tapped. A task can repeat every day, week, month or year if it has a due date.
 - A row shows a small count if it has photos. The goal form can move a goal to another plan in the same space.
+
+**Chat**
+- Talks straight to OpenRouter with the person's own key. The key, the settings and the last 200 messages stay on that phone: never in Firestore, a backup or this repository. Signing out removes them.
+- Settings: key, model (Venice Uncensored at first), how it should behave, style, longest answer, how many messages it remembers, whether it may read the open plan (off at first) and only hosts that keep nothing (on at first).
+- It can't change a plan. Its answers are shown as text, so nothing in them can run or load.
 
 **More**
 - Take back a change.

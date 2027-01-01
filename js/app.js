@@ -5,24 +5,25 @@ import { $, drawTasks, drawGoal, drawMore, drawPage, drawNav, drawGate, unfold, 
 import { drawPlan, zoomTo, toToday, refit } from './timeline.js';
 import { M, drawMap, mapDo, stopAdding, dragged, refitMap } from './map.js';
 import { form, areaForm, planForm, log, tick, formDo, drawSheet, ics, ask } from './forms.js';
+import { chatDo, drawChat, openChat } from './chat.js';
 import { mediaDo, openGallery, openTrash, measure } from './media.js';
 
 S.refresh = () => { trees(); drawGate(); drawNav(); if (S.phase !== 'ready' && S.phase !== 'wait') return; goalPlan(); for (const [id, draw] of SHOW) if (getComputedStyle($(id)).visibility === 'visible') draw(); drawSheet(); };
-const SHOW = [['v-plan', drawPlan], ['v-tasks', drawTasks], ['v-goal', drawGoal], ['v-page', drawPage], ['v-more', drawMore], ['v-map', drawMap]];   // only what can be seen is drawn
+const SHOW = [['v-plan', drawPlan], ['v-tasks', drawTasks], ['v-goal', drawGoal], ['v-page', drawPage], ['v-more', drawMore], ['v-map', drawMap], ['v-chat', drawChat]];   // only what can be seen is drawn
 S.warn = text => { $('warn-t').textContent = text; $('warn').hidden = false; };
 
 function goalPlan() { const g = S.all.goal[at.cur]; if (g && g.plan !== S.plan) { S.plan = g.plan; keep.set('plan', g.plan); S.T = S.trees.get(g.plan); } }   // a goal of another plan opens that plan
 const PAGES = ['plans', 'changes', 'photos', 'trash'];
 function route() {
-  const h = location.hash.slice(1), g = h.startsWith('goal-') ? h.slice(5) : '', was = at.cur, old = at.page, v = g ? 'goal' : PAGES.includes(h) ? 'page' : ['map', 'tasks', 'more'].includes(h) ? h : 'plan', tab = v === 'page' && h !== 'plans' ? 'more' : v;
+  const h = location.hash.slice(1), g = h.startsWith('goal-') ? h.slice(5) : '', was = at.cur, old = at.page, v = g ? 'goal' : PAGES.includes(h) ? 'page' : ['map', 'tasks', 'chat', 'more'].includes(h) ? h : 'plan', tab = v === 'page' && h !== 'plans' ? 'more' : v;
   at.cur = g; at.page = v === 'page' ? h : ''; if (v !== 'page' && v !== 'goal') at.last = v; else if (tab === 'more') at.last = 'more';
   document.body.dataset.v = v; if (v === 'plan' || v === 'map') document.body.dataset.l = v;
-  const lit = v === 'goal' || h === 'plans' ? at.last : tab; for (const n of ['plan', 'map', 'tasks', 'more']) n === lit ? $('n-' + n).setAttribute('aria-current', 'page') : $('n-' + n).removeAttribute('aria-current');
+  const lit = v === 'goal' || h === 'plans' ? at.last : tab; for (const n of ['plan', 'map', 'tasks', 'chat', 'more']) n === lit ? $('n-' + n).setAttribute('aria-current', 'page') : $('n-' + n).removeAttribute('aria-current');
   if (at.page && at.page !== old) { $('v-page').scrollTop = 0; if (h === 'photos') openGallery(); if (h === 'trash') openTrash(); if (h === 'changes') { at.seen = +keep.get('seen-' + S.uid, 0); keep.set('seen-' + S.uid, Date.now()); } }
   if (v === 'more') measure();
   if (g && g !== was) $('v-goal').scrollTop = 0;
   if (v !== 'map' && M.add) stopAdding();
-  S.refresh();
+  S.refresh(); if (v === 'chat') openChat();
 }
 addEventListener('hashchange', route);
 
@@ -32,7 +33,7 @@ async function give(name, data, type) {   // the phone's share sheet, or a downl
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return true;
 }
 const DO = {
-  ...listDo, ...mapDo, ...formDo, ...mediaDo,
+  ...listDo, ...mapDo, ...formDo, ...mediaDo, ...chatDo,
   add: d => { if (S.phase !== 'ready') return; if (!S.plan) return planForm(); if (!d.kind && document.body.dataset.v === 'map' && M.node.get(M.sel) && M.node.get(M.sel).kind !== 'task') return mapDo.madd(); form(d.kind || (S.T.goals.length ? 'task' : 'goal'), null, {...(d.goal && {goal: d.goal}), ...(d.sub && {sub: d.sub})}); },
   addgoal: () => form('goal', null), edit: d => form(d.kind, d.id), area: d => areaForm(d.id), log: d => log(d.id), flip: d => { const t = S.items.get(d.id); tick(d.id, t.repeat ? true : !t.done); }, open: d => { location.hash = 'goal-' + d.id; },
   zoom: d => zoomTo(+d.n), today: toToday, plans: () => { location.hash = 'plans'; }, undo: () => { undo(); S.refresh(); }, calm: () => { $('warn').hidden = true; }, putback: d => putBack(d.id),

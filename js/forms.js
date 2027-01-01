@@ -6,12 +6,12 @@ import { strip, mediaWords, say } from './media.js';
 
 const sheet = $('sheet'), NAME = {goal: 'goal', sub: 'sub-goal', task: 'task'};
 let F = null;                     // the open form: {kind, id, old, T}
-const fld = (id, label, ctl, hint = '') => `<div class="fld"><label for="${id}">${label}</label>${ctl}${hint ? `<small>${hint}</small>` : ''}<p class="er" id="e-${id}" aria-live="polite"></p></div>`;
-const inp = (id, v, more = '') => `<input id="${id}" value="${esc(v)}" aria-describedby="e-${id}" autocomplete="off" ${more}>`;
-const area = (id, v, max) => `<textarea id="${id}" maxlength="${max}" rows="2">${esc(v)}</textarea>`;
+export const fld = (id, label, ctl, hint = '') => `<div class="fld"><label for="${id}">${label}</label>${ctl}${hint ? `<small>${hint}</small>` : ''}<p class="er" id="e-${id}" aria-live="polite"></p></div>`;
+export const inp = (id, v, more = '') => `<input id="${id}" value="${esc(v)}" aria-describedby="e-${id}" autocomplete="off" ${more}>`;
+export const area = (id, v, max) => `<textarea id="${id}" maxlength="${max}" rows="2">${esc(v)}</textarea>`;
 const opts = (list, v) => list.map(([a, b]) => `<option value="${esc(a)}"${String(a) === String(v) ? ' selected' : ''}>${esc(b)}</option>`).join('');
-const seg = (name, list, v) => `<div class="seg">${list.map(([a, b]) => `<label><input type="radio" name="${name}" value="${esc(a)}"${String(a) === String(v) ? ' checked' : ''}><span>${esc(b)}</span></label>`).join('')}</div>`;
-const group = (label, inner, hint = '') => `<fieldset class="fld"><legend>${label}</legend>${inner}${hint ? `<small>${hint}</small>` : ''}</fieldset>`;
+export const seg = (name, list, v) => `<div class="seg">${list.map(([a, b]) => `<label><input type="radio" name="${name}" value="${esc(a)}"${String(a) === String(v) ? ' checked' : ''}><span>${esc(b)}</span></label>`).join('')}</div>`;
+export const group = (label, inner, hint = '') => `<fieldset class="fld"><legend>${label}</legend>${inner}${hint ? `<small>${hint}</small>` : ''}</fieldset>`;
 const word = (d, t, cls = '', id = '') => `<button class="w${cls}" data-do="${d}"${id ? ` data-id="${esc(id)}"` : ''}>${t}</button>`;
 function month(id, label, v) {
   const y0 = Math.min(+v.slice(0, 4), +S.today.slice(0, 4) - 1), years = Array.from({length: Math.max(+v.slice(0, 4) - y0, 16) + 1}, (_, i) => [y0 + i, y0 + i]);
@@ -99,7 +99,7 @@ const diff = (old, d) => Object.fromEntries(Object.entries(d).filter(([k, v]) =>
 function save() {
   if (!F) return;
   const {kind, id, old, T, plan} = F, now = Date.now();
-  if (kind === 'log') return saveLog(); if (kind === 'ask') return answer('ok'); if (kind === 'plan') return savePlan(); if (kind === 'copy') return saveCopy(); if (kind === 'restore') return saveRestore();
+  if (kind === 'own') { const bad = F.take(pick); return bad ? fail(...bad) : shut(); } if (kind === 'log') return saveLog(); if (kind === 'ask') return answer('ok'); if (kind === 'plan') return savePlan(); if (kind === 'copy') return saveCopy(); if (kind === 'restore') return saveRestore();
   const title = $('title').value.trim(), what = `${id ? 'changed' : 'added'} “${title}”`, ops = [];
   const put = (nid, d) => { const c = clean({...old, ...d, plan: plan.id, made: old?.made || now, gone: 0}, S.today); if (!old) ops.push({id: nid, space: plan.space, set: c}); else { const up = diff(old, c); if (Object.keys(up).length) ops.push({id, up}); } };
   if (kind === 'area') {
@@ -201,6 +201,7 @@ function saveRestore() {
   list.forEach((p, k) => { const id = newId('plan'), space = spaceOf(p.shared); first ||= id; ops.push({id, col: 'plans', space, set: {...plan0(p.title, k), archived: p.archived}}, ...remap(p.items, id).map(x => ({id: x.id, space, set: x.set}))); });
   shut(); go(first); quiet(commit(ops, 'restored a backup'));
 }
+export function own(title, ok, html, take) { F = {kind: 'own', take}; show(title, ok, html); }   // a form of another screen. take() saves it, or returns [field, what is wrong]
 export function ask(title, text, buttons, fields = null, check = () => '') {   // resolves to the chosen word, to the fields, or to null
   return new Promise(done => {
     const before = F?.id && F.kind !== 'plan' ? F : null; if (before && !fields) { /* a question about a video replaces the form */ }

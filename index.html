@@ -47,12 +47,13 @@
   <div id="madd" hidden><button class="ico" data-do="qend" aria-label="Stop adding"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button><div class="fld"><label for="q" id="q-l"></label><input id="q" maxlength="160" autocomplete="off" enterkeyhint="done"></div><button class="btn" data-do="qsave">Add</button></div>
 </section>
 <section id="v-tasks" aria-label="Tasks"><div id="t-top"></div><div class="find"><label for="find" class="sr">Search titles and notes in every plan</label><input id="find" type="search" placeholder="Search every plan" autocomplete="off" enterkeyhint="search"></div><div id="t-list"></div></section>
+<section id="v-chat" aria-label="Chat"><div id="c-top"></div><div id="c-list" role="log" tabindex="0" aria-label="Messages"></div><div id="c-form" hidden><label for="c-text" class="sr">Message</label><textarea id="c-text" rows="1" maxlength="8000" placeholder="Message"></textarea><button class="btn" id="c-go" data-do="chatsend">Send</button><button class="w" id="c-stop" data-do="chatstop" hidden>Stop</button></div></section>
 <section id="v-goal" aria-label="Goal"></section>
 <section id="v-more" aria-label="More"></section>
 <section id="v-page" aria-label="Page"></section>
 </main>
 <div id="busy" role="status" hidden><span id="busy-t"></span><button class="w" data-do="stop" id="busy-b" hidden>Stop</button><i id="busy-f"></i></div>
-<nav aria-label="Main"><a href="#plan" id="n-plan">Timeline</a><a href="#map" id="n-map">Map</a><button id="n-add" data-do="add" aria-label="Add a task, sub-goal or goal"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><a href="#tasks" id="n-tasks"><span>Tasks<b id="n-late" hidden></b></span></a><a href="#more" id="n-more"><span>More<b id="n-new" hidden></b></span></a></nav>
+<nav aria-label="Main"><a href="#plan" id="n-plan">Timeline</a><a href="#map" id="n-map">Map</a><button id="n-add" data-do="add" aria-label="Add a task, sub-goal or goal"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><a href="#tasks" id="n-tasks"><span>Tasks<b id="n-late" hidden></b></span></a><a href="#chat" id="n-chat">Chat</a><a href="#more" id="n-more"><span>More<b id="n-new" hidden></b></span></a></nav>
 <dialog id="sheet" aria-labelledby="sh-t"><div class="dh"><button class="ico" data-do="close" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button><h2 id="sh-t" tabindex="-1"></h2><button class="btn" id="sh-ok" data-do="save">Save</button></div><div class="db" id="sh-b"></div></dialog>
 <dialog id="viewer" aria-label="Photo or video"><div class="dh"><button class="ico" data-do="unview" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button><h2 id="vw-t"></h2></div><div id="vw-b"></div></dialog>
 <input type="file" id="pick" accept="image/*,video/*" multiple hidden>

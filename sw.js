@@ -1,6 +1,6 @@
 // Keeps the app's own files on the phone, so that it opens without a connection. npm run ship sets the version.
-const VERSION = 'f1dbb98a3867';
-const FILES = ['./', 'index.html', 'style.css', 'config.js', 'manifest.webmanifest', 'js/app.js', 'js/rules.js', 'js/store.js', 'js/screens.js', 'js/timeline.js', 'js/map.js', 'js/forms.js', 'js/media.js',
+const VERSION = '979a90f12e1b';
+const FILES = ['./', 'index.html', 'style.css', 'config.js', 'manifest.webmanifest', 'js/app.js', 'js/rules.js', 'js/store.js', 'js/screens.js', 'js/timeline.js', 'js/map.js', 'js/forms.js', 'js/media.js', 'js/chat.js',
   'vendor/firebase.js', 'vendor/mediabunny.js', 'vendor/barlow-500.woff2', 'vendor/barlow-700.woff2', 'vendor/barlow-500-ext.woff2', 'vendor/barlow-700-ext.woff2',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'tests/sample-backup.json'];
 const NAME = 'planner-' + VERSION, home = new URL('./', self.registration?.scope || location.href);
