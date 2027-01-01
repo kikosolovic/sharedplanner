@@ -193,7 +193,7 @@ New rules:
 
 ## Screens
 
-The bottom bar stays: Timeline, Map, a yellow plus, Tasks, More. The open plan's name stands at the top of Timeline and Map, and a tap on it opens Plans.
+The bottom bar stays: Timeline, Map, an orange plus, Tasks, More. The open plan's name stands at the top of Timeline and Map, and a tap on it opens Plans.
 
 **Plans** (new)
 - Every plan with its percentage, its next open task and `Shared` or `Only me`. A tap opens it.
@@ -244,7 +244,7 @@ One button, `Add photo or video`, with `<input type="file" accept="image/*,video
 
 ## The look
 
-The same as the Android app: lines on black, and what is done is yellow. It looks the same in light and dark mode.
+The same as the Android app: lines on black, and what is done is orange. It looks the same in light and dark mode.
 
 | Colour | Used for |
 |---|---|
@@ -253,15 +253,15 @@ The same as the Android app: lines on black, and what is done is yellow. It look
 | `#757575` | Lines and circles for work that isn't done |
 | `#A8A8A8` | Smaller text, finished tasks, choices that aren't chosen |
 | `#EDEDED` | Main text and everything overdue |
-| `#FFD400` | What is done, today's line, what is chosen, one main button per screen |
+| `#FF8C00` | What is done, today's line, what is chosen, one main button per screen |
 
 - No other colours, gradients, shadows, cards or rounded corners. Photos are the only other colour in the app.
 - Barlow Medium and Bold, bundled, with Latin Extended so that letters such as č, ž and ø look right. Sizes: 84 for a goal's percentage, 30 for titles, 18 for goals, 16 for tasks and fields, 14 for dates. Fields never go below 16, or the iPhone zooms in.
 - Progress lines have square ends: 6 px for a goal on its own screen, 5 px on the timeline, 3 px for sub-goals.
-- A circle is always a task, a yellow block is always a button, and anything else that can be pressed is a word. Touch areas are at least 48 by 48 px.
+- A circle is always a task, an orange block is always a button, and anything else that can be pressed is a word. Touch areas are at least 48 by 48 px.
 - Never say something with colour alone. An overdue task also says `Overdue since 30 April`.
 - Things move only in answer to a tap, and not at all if the phone asks for less motion.
-- Icon: black, with one upright yellow line and two grey branches, all with square ends.
+- Icon: black, with one upright orange line and two grey branches, all with square ends.
 
 ## Sign-in, offline and installing
 

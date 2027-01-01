@@ -24,10 +24,10 @@ export function paint(el, html) { // redraws only what changed, and keeps the ke
   return true;
 }
 export const bar = (k, v) => `<span class="b"><span class="f" data-k="${esc(k)}" data-v="${R3(v)}"></span></span>`;
-export function dot(t, size) {    // a circle is always a task: a ring if it is open, a yellow disc if it is done, light if it is overdue
-  const p = tp(t), late = isLate(t, S.today), small = size < 20, r = size / 2 - (late && !small ? 1.5 : 1), c = size / 2, ring = `<circle cx="${c}" cy="${c}" r="${r}"`, arc = t.type === 'number' && p > 0 ? `${ring} pathLength="1" stroke="#ffd400" stroke-width="${late && !small ? 3 : 2}" stroke-dasharray="${R3(p)} 2" transform="rotate(-90 ${c} ${c})"/>` : '';
+export function dot(t, size) {    // a circle is always a task: a ring if it is open, an orange disc if it is done, light if it is overdue
+  const p = tp(t), late = isLate(t, S.today), small = size < 20, r = size / 2 - (late && !small ? 1.5 : 1), c = size / 2, ring = `<circle cx="${c}" cy="${c}" r="${r}"`, arc = t.type === 'number' && p > 0 ? `${ring} pathLength="1" stroke="#ff8c00" stroke-width="${late && !small ? 3 : 2}" stroke-dasharray="${R3(p)} 2" transform="rotate(-90 ${c} ${c})"/>` : '';
   const svg = inner => `<svg class="c" viewBox="0 0 ${size} ${size}" style="width:${size}px;height:${size}px" aria-hidden="true">${inner}</svg>`;
-  if (p >= 1) return svg(`<circle class="fill" cx="${c}" cy="${c}" r="${c}" fill="#ffd400"/>` + (small ? '' : '<path d="M7.5 13.5l3.8 3.8 7.2-7.6" stroke="#000" stroke-width="2.4"/>'));
+  if (p >= 1) return svg(`<circle class="fill" cx="${c}" cy="${c}" r="${c}" fill="#ff8c00"/>` + (small ? '' : '<path d="M7.5 13.5l3.8 3.8 7.2-7.6" stroke="#000" stroke-width="2.4"/>'));
   if (small && late) return svg(`<circle class="fill" cx="${c}" cy="${c}" r="${c}" fill="#ededed"/>`);
   return svg(`${ring} stroke="${late ? '#ededed' : '#757575'}" stroke-width="${late && !small ? 3 : 2}"/>${arc}${!small && t.type === 'number' ? `<path d="M13 8.5v9M8.5 13h9" stroke="${late ? '#ededed' : '#a8a8a8'}" stroke-width="2"/>` : ''}`);
 }
